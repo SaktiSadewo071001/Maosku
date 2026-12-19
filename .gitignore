@@ -1,0 +1,27 @@
+data/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Testing
+test-results/
+playwright-report/
+
+# Logs
+*.log
+
+# Source Arsip
+Maosku-source.zip
+
+# Local Database
+*.sqlite
+*.sqlite3
+*.db

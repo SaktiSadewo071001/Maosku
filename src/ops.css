@@ -1,0 +1,118 @@
+.ops-root, .ops-form, .ops-stack, .ops-card, .ops-field, .ops-columns, .ops-grid, .ops-agenda, .ops-calendar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+.ops-root :is(h2,h3,p), .ops-form p, .ops-copy p { margin: 0; }
+.ops-root h2 { font-size: 1.22rem; line-height: 1.4; }
+.ops-root h3 { font-size: 1.02rem; }
+.ops-card { gap: .82rem; }
+.ops-card p, .ops-book p, .ops-copy p, .ops-form p, .ops-meta, .ops-empty {
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.ops-empty { padding-block: 2rem; text-align: center; }
+.ops-empty .btn { margin-top: 1rem; }
+.ops-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+.ops-columns { grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); align-items: start; }
+.ops-agenda { grid-template-columns: minmax(17rem, 21rem) minmax(0,1fr); gap: 1.5rem; }
+.ops-between, .ops-actions, .ops-menu, .ops-meta, .ops-confirmed, .ops-date, .ops-check, .ops-book, .ops-meta span {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.ops-between { justify-content: space-between; gap: .9rem; }
+.ops-between > *, .ops-actions > *, .ops-book > *, .ops-check > * { min-width: 0; max-width: 100%; }
+.ops-actions { align-items: end; }
+.ops-meta { gap: .6rem 1.15rem; }
+.ops-meta span, .ops-confirmed, .ops-date, .ops-check, .ops-book { flex-wrap: nowrap; }
+.ops-root svg, .ops-form svg { flex-shrink: 0; }
+.ops-date, .ops-confirmed, .ops-menu button, .ops-book small { font-size: .86rem; font-weight: 650; }
+.ops-date, .ops-total, .ops-symbol, .ops-book small { color: var(--purple); }
+.ops-confirmed { color: #09764a; }
+.ops-symbol { display: grid; place-items: center; width: 3rem; height: 3rem; background: color-mix(in srgb,var(--purple) 9%,var(--paper)); border-radius: 1rem; }
+.ops-total { font-size: 1.8rem; }
+.ops-book { gap: .9rem; }
+.ops-book img { width: 3.65rem; aspect-ratio: 2/3; object-fit: cover; border-radius: .4rem; flex-shrink: 0; }
+.ops-book p { margin: .2rem 0; }
+.ops-copy { border-bottom: 1px solid var(--line); padding-bottom: .7rem; }
+.ops-form :is(input,textarea,select), .ops-search, .ops-field :is(input,textarea,select) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+  resize: vertical;
+}
+.ops-field { gap: .42rem; font-size: .94rem; font-weight: 650; }
+.ops-check input[type=checkbox] { width: 1.2rem; min-height: auto; height: 1.2rem; margin: 0; flex-shrink: 0; accent-color: var(--purple); }
+.ops-form summary { cursor: pointer; font-weight: 700; padding-block: .6rem; color: var(--purple); }
+.ops-error { color: #b12035; font-weight: 650; }
+.ops-root .btn, .ops-form .btn, .ops-stack .btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.4; }
+.ops-menu { gap: .38rem; }
+.ops-menu button, .ops-days button {
+  border: 0;
+  font: inherit;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: .75rem;
+}
+.ops-menu button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 650;
+  padding: .55rem .82rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.ops-calendar { padding: min(1rem,4vw); }
+.ops-calendar .ops-between { gap: .25rem; }
+.ops-calendar .ops-between strong { flex: 1; text-align: center; }
+.ops-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .28rem .13rem; align-items: center; }
+.ops-days > span { font-size: .74rem; text-align: center; color: var(--muted); font-weight: 700; }
+.ops-days button {
+  padding: 0;
+  min-height: 2.4rem;
+  font-size: .91rem;
+  font-weight: 750;
+  color: var(--purple);
+  background: color-mix(in srgb,var(--purple) 10%,var(--paper));
+}
+.ops-days button:disabled { color: var(--muted); opacity: 1; background: transparent; cursor: auto; font-weight: 450; }
+.ops-days button[aria-current=date] { outline: 1px solid var(--line); }
+.ops-menu button:hover, .ops-days button:enabled:hover { background: color-mix(in srgb,var(--purple) 14%,var(--paper)); }
+.ops-root :is(.ops-menu,.ops-days) button[aria-pressed=true] { background: var(--purple); color: white; border-color: var(--purple); }
+@media (max-width: 950px) {
+  .ops-agenda { grid-template-columns: minmax(0,1fr); }
+  .ops-agenda aside { grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); align-items: start; }
+}
+@media (max-width: 560px) {
+  .ops-root .ops-menu { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ops-menu button { padding: .48rem .35rem; gap: .24rem; font-size: .82rem; }
+  .ops-menu svg { width: 15px; }
+  .ops-actions .ops-field { width: 100%; }
+  .ops-between > .ops-form { width: 100%; }
+  .ops-root .ops-calendar { padding: .65rem; }
+  .ops-days > span { font-size: .68rem; }
+  .ops-days button { min-height: 40px; }
+  .ops-field input[type=datetime-local] { appearance: none; }
+}

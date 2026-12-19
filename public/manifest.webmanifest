@@ -1,0 +1,6 @@
+{
+  "name":"Maosku Perpustakaan Digital", "short_name":"Maosku", "lang":"id",
+  "start_url":"/", "display":"standalone", "scope":"/",
+  "theme_color":"#6428cc", "background_color":"#f8f8fc",
+  "icons":[{"src":"/icon-192.png","type":"image/png","sizes":"192x192"},{"src":"/icon-512.png","type":"image/png","sizes":"512x512"}]
+}

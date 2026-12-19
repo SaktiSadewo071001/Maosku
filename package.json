@@ -1,0 +1,33 @@
+{
+  "name": "maosku",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite build && node --env-file-if-exists=.env server/index.js",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.js && node tests/loans-browser.js && node tests/ops-browser.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "csv-parse": "^5.6.0",
+    "express": "^5.2.1",
+    "google-auth-library": "^10.6.2",
+    "lucide-react": "0.469.0",
+    "nodemailer": "^8.0.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0",
+    "sharp": "^0.35.5",
+    "vite": "^8.2.0"
+  }
+}
