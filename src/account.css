@@ -40,13 +40,23 @@
 .acct-form .acct-error, .acct-google .acct-error { color: #ae183d; font-size: .9rem; }
 .acct-password > div, .acct-search { position: relative; }
 .acct-password input { padding-right: 3.15rem; }
-.acct-password button, .acct-search svg {
+.acct-search svg {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   color: var(--muted);
 }
-.acct-password button { right: .18rem; border: 0; background: none; width: 42px; height: 42px; }
+.acct-password button {
+  position: absolute;
+  inset-block: 0;
+  margin-block: auto;
+  right: .18rem;
+  color: var(--muted);
+  border: 0;
+  background: none;
+  width: 42px;
+  height: 42px;
+}
 .acct-search svg { left: 1rem; pointer-events: none; }
 .acct-search input { padding-left: 2.8rem; }
 .acct-link { padding: .3rem; font: inherit; font-weight: 700; color: var(--purple); background: none; border: 0; cursor: pointer; }
